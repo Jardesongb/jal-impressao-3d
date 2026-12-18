@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Admin | JAL Impressão 3D</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #5E348C;
+            --primary-dark: #3E1E61;
+            --primary-light: #F3EEF9;
+            --danger: #D9534F;
+            --text: #1F1528;
+            --muted: #6B5C7B;
+            --bg: #FAF8FD;
+            --border: rgba(94, 52, 140, 0.14);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        .admin-header {
+            background: #FFFFFF;
+            border-bottom: 1px solid var(--border);
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .admin-header h1 {
+            font-size: 18px;
+            color: var(--primary-dark);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 1180px;
+            margin: 28px auto;
+            padding: 0 24px 48px;
+        }
+
+        .login-box {
+            max-width: 420px;
+            margin: 64px auto;
+            background: #FFFFFF;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 32px;
+            box-shadow: 0 12px 32px rgba(62, 30, 97, 0.08);
+        }
+
+        .login-box h2 {
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+        }
+
+        .login-box p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .card {
+            background: #FFFFFF;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 24px;
+            box-shadow: 0 8px 24px rgba(62, 30, 97, 0.05);
+        }
+
+        .card h2 {
+            color: var(--primary-dark);
+            font-size: 20px;
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-bottom: 6px;
+            margin-top: 12px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 11px 13px;
+            border-radius: 10px;
+            border: 1px solid rgba(94, 52, 140, 0.22);
+            font-size: 14px;
+            outline: none;
+            background: #FFFFFF;
+            color: var(--text);
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(94, 52, 140, 0.12);
+        }
+
+        textarea {
+            min-height: 92px;
+            resize: vertical;
+        }
+
+        .preview-wrap {
+            margin-top: 12px;
+            display: none;
+        }
+
+        .preview-wrap img {
+            width: 100%;
+            max-height: 220px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 18px;
+            flex-wrap: wrap;
+        }
+
+        button,
+        .btn-link {
+            border: none;
+            border-radius: 10px;
+            padding: 10px 16px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        button:hover,
+        .btn-link:hover {
+            opacity: 0.92;
+            transform: translateY(-1px);
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #FFFFFF;
+        }
+
+        .btn-outline {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: #FFFFFF;
+        }
+
+        .admin-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-bottom: 10px;
+            background: #FCF9FF;
+        }
+
+        .admin-item-actions {
+            display: flex;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        code {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            padding: 2px 6px;
+            border-radius: 6px;
+            font-size: 12px;
+        }
+
+        @media (max-width: 900px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="admin-header">
+        <h1>JAL Impressão 3D • Admin</h1>
+        <div class="header-actions">
+            <a href="./index.html" class="btn-link btn-outline">Ver site</a>
+            <button type="button" id="logout-btn" class="btn-danger" style="display: none;">Sair</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Painel de Login -->
+        <section id="login-panel" class="login-box">
+            <h2>Acesso Administrativo</h2>
+            <p>Entre com seu e-mail e senha do Supabase Auth para gerenciar o catálogo e as fotos em destaque.</p>
+            <form id="login-form">
+                <label for="admin-user">E-mail</label>
+                <input type="email" id="admin-user" required placeholder="seu@email.com">
+
+                <label for="admin-pass">Senha</label>
+                <input type="password" id="admin-pass" required placeholder="••••••••">
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary" style="width: 100%;">Entrar</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Painel Principal -->
+        <section id="dashboard-panel" style="display: none;">
+            <div class="dashboard-grid">
+                <div>
+                    <!-- Formulário de Produto -->
+                    <div class="card">
+                        <h2 id="form-title">Novo Produto</h2>
+                        <form id="product-form">
+                            <input type="hidden" id="prod-id">
+                            <input type="hidden" id="prod-image">
+
+                            <label for="prod-title">Título</label>
+                            <input type="text" id="prod-title" required placeholder="Ex.: Kit Devocional ORE e Confie">
+
+                            <label for="prod-category">Categoria</label>
+                            <select id="prod-category">
+                                <option value="fe">Fé &amp; Devocional</option>
+                                <option value="esportes">Esportes &amp; Times</option>
+                                <option value="personalizados">Personalizados</option>
+                                <option value="datas">Datas Especiais</option>
+                            </select>
+
+                            <label for="prod-price">Preço / Status</label>
+                            <input type="text" id="prod-price" value="Consultar" required>
+
+                            <label for="prod-image-file">Imagem do produto (JPG, PNG ou WebP)</label>
+                            <input type="file" id="prod-image-file" accept="image/png,image/jpeg,image/webp">
+
+                            <div class="preview-wrap" id="image-preview-wrap">
+                                <img id="image-preview" alt="Pré-visualização da imagem">
+                            </div>
+
+                            <label for="prod-desc">Descrição</label>
+                            <textarea id="prod-desc" required placeholder="Descreva os detalhes da peça..."></textarea>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn-primary">Salvar Produto</button>
+                                <button type="button" id="cancel-edit" class="btn-outline" style="display: none;">Cancelar</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Fotos em Destaque (Hero) -->
+                    <div class="card" style="margin-top: 24px;">
+                        <h2>Fotos em Destaque (Hero)</h2>
+                        <p style="font-size: 13px; color: var(--muted); margin-bottom: 10px;">
+                            Atualize as 3 fotos do painel direito da página inicial usando o bucket <code>produtos</code>.
+                        </p>
+                        <form id="hero-gallery-form">
+                            <label for="hero-slot">Posição no painel</label>
+                            <select id="hero-slot">
+                                <option value="main">Principal (grande)</option>
+                                <option value="thumb_1">Miniatura esquerda</option>
+                                <option value="thumb_2">Miniatura direita</option>
+                            </select>
+
+                            <label for="hero-tag">Etiqueta (usada na foto principal)</label>
+                            <input type="text" id="hero-tag" value="Fé & Devocional">
+
+                            <label for="hero-image-file">Imagem (JPG, PNG ou WebP)</label>
+                            <input type="file" id="hero-image-file" accept="image/png,image/jpeg,image/webp" required>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn-primary">Atualizar Destaque</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Lista de Produtos -->
+                <div class="card">
+                    <h2>Produtos Cadastrados</h2>
+                    <div id="admin-products-list">
+                        <p style="color: var(--muted);">Carregando produtos...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="./js/config.js"></script>
+    <script src="./js/admin.js"></script>
+</body>
+</html>

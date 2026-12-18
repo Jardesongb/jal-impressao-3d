@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JAL Impressão 3D | Presentes Únicos, Feitos para Você</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./css/style.css?v=4">
+</head>
+<body>
+
+    <div class="announcement-bar">
+        <span>✨ Feito sob encomenda em Massachusetts • Envio para todos os EUA e Brasil a combinar • Atendimento Premium</span>
+    </div>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-area">
+                <div class="logo-box">
+                    <img
+                        src="https://jal-impressao-3d.impressiveazure6.chatgpt.site/assets/logo.webp"
+                        alt="Logo JAL Impressão 3D"
+                    >
+                </div>
+                <div>
+                    <h1>JAL Impressão 3D</h1>
+                    <span>Brockton, MA - USA</span>
+                </div>
+            </div>
+            <nav class="nav-links">
+                <a href="#home" class="active">Início</a>
+                <a href="#catalogo">Catálogo</a>
+                <a href="#como-funciona">Como Funciona</a>
+                <a href="#contato">Contato</a>
+            </nav>
+            <div class="header-actions">
+                <a href="./admin.html" class="btn-admin"><i class="fa-solid fa-lock"></i> Painel Admin</a>
+                <button class="cart-btn" type="button" onclick="toggleCart()">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span>Sacola</span>
+                    <span class="cart-badge" id="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section id="home" class="hero-section">
+        <div class="hero-card">
+            <div class="hero-content">
+                <span class="tag">✦ PRESENTES EXCLUSIVOS EM IMPRESSÃO 3D</span>
+                <h2>Presentes únicos,<br>feitos para você.</h2>
+                <p>Peças personalizadas de alta precisão em impressão 3D para eternizar sua fé, celebrar seu time e marcar momentos inesquecíveis. Design exclusivo, acabamento artesanal e envio seguro.</p>
+
+                <div class="hero-buttons">
+                    <a href="#catalogo" class="btn-primary">Explorar catálogo <i class="fa-solid fa-arrow-right"></i></a>
+                    <a
+                        href="https://wa.me/18572470872?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20na%20JAL%20Impress%C3%A3o%203D."
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="btn-secondary"
+                    >
+                        <i class="fa-brands fa-whatsapp"></i> Falar no WhatsApp
+                    </a>
+                </div>
+
+                <div class="hero-badges">
+                    <div class="badge-item"><i class="fa-solid fa-circle-check"></i> Alta Resolução 3D</div>
+                    <div class="badge-item"><i class="fa-solid fa-circle-check"></i> Pintura Manual</div>
+                    <div class="badge-item"><i class="fa-solid fa-circle-check"></i> Envio Garantido</div>
+                </div>
+            </div>
+            <div class="hero-gallery">
+                <div class="gallery-main">
+                    <img
+                        src="https://nmkjlctfppgyfyfsjnyo.supabase.co/storage/v1/object/public/produtos/pecas/kit-devocional.jpg"
+                        alt="Kit Devocional ORE e Confie em impressão 3D"
+                    >
+                    <div class="overlay-tag">Fé &amp; Devocional</div>
+                </div>
+                <div class="gallery-thumbs">
+                    <div class="thumb-box">
+                        <img
+                            src="https://nmkjlctfppgyfyfsjnyo.supabase.co/storage/v1/object/public/produtos/pecas/topo-julia.jpg"
+                            alt="Topo de Bolo Personalizado Julia"
+                        >
+                    </div>
+                    <div class="thumb-box">
+                        <img
+                            src="https://nmkjlctfppgyfyfsjnyo.supabase.co/storage/v1/object/public/produtos/pecas/caneca-cruzeiro.jpg"
+                            alt="Caneca Customizada Cruzeiro EC"
+                        >
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="categories-section">
+        <div class="container">
+            <div class="category-grid">
+                <button type="button" class="cat-card active" data-category="todos">
+                    <i class="fa-solid fa-border-all"></i>
+                    <span>Ver Todos</span>
+                </button>
+                <button type="button" class="cat-card" data-category="fe">
+                    <i class="fa-solid fa-cross"></i>
+                    <span>Fé &amp; Devocional</span>
+                </button>
+                <button type="button" class="cat-card" data-category="esportes">
+                    <i class="fa-solid fa-trophy"></i>
+                    <span>Esportes &amp; Times</span>
+                </button>
+                <button type="button" class="cat-card" data-category="personalizados">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <span>Personalizados</span>
+                </button>
+                <button type="button" class="cat-card" data-category="datas">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <span>Datas Especiais</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section id="catalogo" class="catalog-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Nosso Catálogo de Criações</h2>
+                <p>Selecione um item para adicionar à sacola e solicitar orçamento</p>
+                <div class="search-bar">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="search-input" placeholder="Buscar por peça, time, tema...">
+                </div>
+            </div>
+
+            <div class="products-grid" id="products-container"></div>
+        </div>
+    </section>
+
+    <section id="como-funciona" class="info-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Como Funciona</h2>
+                <p>Simples, transparente e feito sob medida</p>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <span>01</span>
+                    <h3>Escolha ou Personalize</h3>
+                    <p>Adicione peças do catálogo à sacola ou defina nomes, cores e referências.</p>
+                </div>
+                <div class="step-card">
+                    <span>02</span>
+                    <h3>Produção em 3D</h3>
+                    <p>Impressão de alta definição, acabamento artesanal e conferência de qualidade.</p>
+                </div>
+                <div class="step-card">
+                    <span>03</span>
+                    <h3>Envio Seguro</h3>
+                    <p>Embalagem reforçada para entrega nos EUA e condições a combinar para o Brasil.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <aside class="cart-sidebar" id="cart-sidebar" aria-label="Sacola de pedidos">
+        <div class="cart-header">
+            <h3>Sua Sacola de Pedidos</h3>
+            <button type="button" class="icon-close" onclick="toggleCart()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-items" id="cart-items-container"></div>
+        <div class="cart-footer">
+            <div class="cart-custom-fields">
+                <label class="cart-field-label" for="cart-customization">
+                    Personalização (opcional)
+                </label>
+                <textarea
+                    id="cart-customization"
+                    class="cart-field-input"
+                    rows="2"
+                    placeholder="Ex.: nome na base, cor específica, ajuste de tamanho..."
+                ></textarea>
+
+                <label class="cart-field-label" for="cart-shipping-address">
+                    Endereço de envio
+                </label>
+                <input
+                    type="text"
+                    id="cart-shipping-address"
+                    class="cart-field-input"
+                    placeholder="Ex.: 123 Main St, Brockton, MA / CEP ou cidade"
+                >
+            </div>
+
+            <div id="cart-summary" class="cart-summary"></div>
+            <button type="button" class="btn-whatsapp-send" onclick="sendOrderToWhatsApp()">
+                <i class="fa-brands fa-whatsapp"></i> Solicitar Orçamento no WhatsApp
+            </button>
+        </div>
+    </aside>
+
+    <a
+        class="whatsapp-float"
+        href="https://wa.me/18572470872?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20JAL%20Impress%C3%A3o%203D."
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Falar no WhatsApp"
+    >
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>WhatsApp</span>
+    </a>
+
+    <footer id="contato">
+        <div class="container">
+            <p>&copy; 2026 JAL Impressão 3D. Todos os direitos reservados. Brockton, MA - USA.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="./js/config.js?v=4"></script>
+    <script src="./js/main.js?v=4"></script>
+</body>
+</html>

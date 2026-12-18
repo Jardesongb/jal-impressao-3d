@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalhes da Peça | JAL Impressão 3D</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-area">
+                <div class="logo-box">3D</div>
+                <div>
+                    <h1>JAL Impressão 3D</h1>
+                    <span>Detalhes & Personalização</span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <a href="./index.html" class="btn-admin">Voltar ao catálogo</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" style="margin-top: 40px;">
+        <div id="product-detail" class="hero-card"></div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="./js/config.js"></script>
+    <script>
+        let currentProduct = null;
+
+        function getLocalProducts() {
+            const cached = localStorage.getItem('jal_products');
+            if (cached) {
+                try {
+                    const parsed = JSON.parse(cached);
+                    if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+                } catch (_) {}
+            }
+            return typeof DEFAULT_PRODUCTS !== 'undefined' ? DEFAULT_PRODUCTS : [];
+        }
+
+        function renderProductDetail(product) {
+            currentProduct = product;
+            document.getElementById('product-detail').innerHTML = `
+                <div class="gallery-main" style="min-height: 320px;">
+                    <img src="${product.image}" alt="${product.title}">
+                </div>
+                <div class="hero-content">
+                    <span class="tag">${String(product.category || '').toUpperCase()}</span>
+                    <h2 style="font-size: 42px;">${product.title}</h2>
+                    <p>${product.description}</p>
+                    <div class="prod-price" style="margin-bottom: 20px;">${product.price}</div>
+                    <label for="custom-note" style="display:block; font-weight:600; margin-bottom:6px;">Observações / Nome para gravar</label>
+                    <input id="custom-note" type="text" placeholder="Ex.: Nome Julia, base lilás..." style="width:100%; padding:12px; border-radius:10px; border:1px solid #d5cce2; margin-bottom:16px;">
+                    <button type="button" class="btn-primary" style="border:none; cursor:pointer;" onclick="sendCustomQuote()">Solicitar no WhatsApp</button>
+                </div>
+            `;
+        }
+
+        async function loadProductDetail() {
+            const params = new URLSearchParams(window.location.search);
+            const rawId = params.get('id');
+            const localList = getLocalProducts();
+            const fallback = localList.find(p => String(p.id) === String(rawId)) || localList[0];
+
+            if (fallback) {
+                renderProductDetail(fallback);
+            }
+
+            if (
+                window.supabase &&
+                typeof CONFIG !== 'undefined' &&
+                CONFIG.supabaseUrl &&
+                CONFIG.supabaseAnonKey &&
+                !CONFIG.supabaseUrl.includes('SEU-PROJETO')
+            ) {
+                const sbClient = window.supabase.createClient(CONFIG.supabaseUrl, CONFIG.supabaseAnonKey);
+                let query = sbClient.from('produtos').select('*');
+
+                if (rawId) {
+                    const numericId = Number(rawId);
+                    query = Number.isFinite(numericId) && String(numericId) === rawId
+                        ? query.eq('id', numericId)
+                        : query.eq('id', rawId);
+                } else {
+                    query = query.limit(1);
+                }
+
+                const { data, error } = await query.maybeSingle();
+                if (!error && data) {
+                    renderProductDetail(data);
+                }
+            }
+        }
+
+        function sendCustomQuote() {
+            if (!currentProduct) return;
+            const note = document.getElementById('custom-note').value.trim();
+            const text = `Olá! Tenho interesse na peça "${currentProduct.title}"${note ? ` (Personalização: ${note})` : ''}.`;
+            window.open(`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`, '_blank');
+        }
+
+        loadProductDetail();
+    </script>
+</body>
+</html>
